@@ -1,0 +1,996 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes spin-vertical {
+  0% {
+    transform: rotateY(0deg);
+  }
+
+  100% {
+    transform: rotateY(360deg);
+  }
+}
+
+/* Shimmer effect for Think mode */
+.shimmer-text {
+  position: relative;
+  display: inline-block;
+  color: #666;
+  background: linear-gradient(90deg, #888 0%, #333 40%, #888 80%);
+  background-size: 200% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer-move 1.5s linear infinite;
+}
+
+.dark .shimmer-text {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.95) 40%, rgba(255, 255, 255, 0.4) 80%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Reasoning shimmer (matches ReasoningContainer header) */
+@keyframes shimmer-white {
+  0% {
+    background-position: 200% center;
+  }
+
+  100% {
+    background-position: -200% center;
+  }
+}
+
+.animate-shimmer-white {
+  background: linear-gradient(to right, rgb(156 163 175) 0%, rgb(255 255 255) 50%, rgb(156 163 175) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer-white 3s linear infinite;
+}
+
+.dark .animate-shimmer-white {
+  background: linear-gradient(to right, rgb(107 114 128) 0%, rgb(255 255 255) 50%, rgb(107 114 128) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* White-only shimmer for status labels (Listening/Speaking/Reasoning) */
+.status-shimmer-white {
+  background: linear-gradient(to right, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0.98) 50%, rgba(255, 255, 255, 0.35) 100%);
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer-white 2.2s linear infinite;
+  text-shadow: 0 0 14px rgba(255, 255, 255, 0.25);
+}
+
+/* Red shimmer for Code Sandbox generating status */
+.status-shimmer-red {
+  background: linear-gradient(to right, rgba(239, 68, 68, 0.35) 0%, rgba(239, 68, 68, 0.98) 50%, rgba(239, 68, 68, 0.35) 100%);
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer-white 2.2s linear infinite;
+  text-shadow: 0 0 14px rgba(239, 68, 68, 0.25);
+}
+
+/* Thinking text wipe: gray base with white sweep left->right */
+.thinking-wipe {
+  position: relative;
+  display: inline-block;
+  color: #9ca3af;
+  /* stone-400 */
+}
+
+.thinking-wipe::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  color: #fff;
+  width: 0%;
+  overflow: hidden;
+  white-space: nowrap;
+  animation: thinking-wipe-anim 1.6s ease-in-out infinite;
+}
+
+.light .thinking-wipe::after {
+  color: #111;
+  /* keep the wipe visible on light backgrounds */
+}
+
+@keyframes thinking-wipe-anim {
+  0% {
+    width: 0%;
+  }
+
+  50% {
+    width: 100%;
+  }
+
+  100% {
+    width: 0%;
+  }
+}
+
+@keyframes shimmer-move {
+  0% {
+    background-position: -100% 0;
+  }
+
+  100% {
+    background-position: 100% 0;
+  }
+}
+
+/* Fade-reveal from top to bottom for assistant output */
+.fade-reveal-down {
+  /* Dual approach: clip-path + mask to ensure top-to-bottom reveal across browsers */
+  animation: reveal-down var(--reveal-duration, 2000ms) ease-out both,
+    mask-reveal var(--reveal-duration, 2000ms) ease-out both;
+  will-change: opacity, clip-path, -webkit-mask-size, mask-size;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 100%);
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: top left;
+  mask-position: top left;
+  -webkit-mask-size: 100% 0%;
+  /* start hidden */
+  mask-size: 100% 0%;
+}
+
+@keyframes reveal-down {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+  }
+
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes mask-reveal {
+  0% {
+    -webkit-mask-size: 100% 0%;
+    mask-size: 100% 0%;
+  }
+
+  100% {
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-reveal-down {
+    animation-duration: 1ms;
+  }
+}
+
+/* --- Chat Typography (ChatGPT Style) --- */
+
+.chat-markdown {
+  font-family: 'Söhne', 'ui-sans-serif', 'system-ui', -apple-system, 'Segoe UI', Roboto, Ubuntu, 'Noto Sans', sans-serif;
+  font-size: 1rem;
+  line-height: 1.75;
+  /* Improved readability */
+  color: #111827;
+  /* Dark gray for light mode */
+}
+
+.dark .chat-markdown {
+  color: #ececec;
+  /* Soft white for dark mode */
+}
+
+/* Headings */
+.chat-markdown h1,
+.chat-markdown h2,
+.chat-markdown h3 {
+  color: #111827;
+  /* Dark for light mode */
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.dark .chat-markdown h1,
+.dark .chat-markdown h2,
+.dark .chat-markdown h3 {
+  color: #fff;
+  /* White for dark mode */
+}
+
+/* Paragraph spacing */
+.chat-markdown p {
+  margin-bottom: 1.25em;
+  /* Gives sections breathing room */
+}
+
+/* Lists */
+.chat-markdown ul,
+.chat-markdown ol {
+  margin-top: 0.5em;
+  margin-bottom: 1.25em;
+  padding-left: 1.5em;
+  /* Standard indentation */
+}
+
+.chat-markdown li {
+  margin-bottom: 0.25em;
+  padding-left: 0.25em;
+  /* Space between bullet and text */
+}
+
+/* Tables */
+.chat-markdown table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+/* Links */
+.chat-markdown a {
+  color: #60a5fa;
+  /* Blue-400 */
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.chat-markdown a:hover {
+  border-bottom-color: #60a5fa;
+}
+
+/* --- LaTeX / Math Rendering Fixes --- */
+
+/* 1. Reset font-size overrides so KaTeX can calculate fractions/integrals correctly. 
+  2. Use a wrapper to scale the *entire* block if you need it larger.
+*/
+.katex {
+  font-size: 1.1em !important;
+  /* Slight boost over body text, but consistent */
+}
+
+/* Display Math (Block) - Centered and Spaced */
+.katex-display {
+  margin: 1.5em 0 !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.5em 0;
+}
+
+/* Ensure fractions and integrals don't get crushed */
+.katex-display>.katex {
+  white-space: normal;
+  /* Allow wrapping if absolutely necessary */
+  text-align: center;
+}
+
+/* Fix for inline math breaking line height awkwardly */
+.chat-markdown p .katex {
+  line-height: 1.2;
+}
+
+/* --- Code & Pre Rendering --- */
+
+/* Syntax Highlighter Container Overrides */
+.chat-markdown pre {
+  margin: 0;
+  /* Reset default margins */
+  border-radius: 0;
+  /* Handled by container */
+}
+
+/* Simple fade-in utility used by loaders */
+.animate-fadeIn {
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Slow pulse animation */
+.animate-pulse-slow {
+  animation: pulse-slow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse-slow {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Modal subtle scale-in for voice assistant */
+.animate-fadeInScale {
+  animation: fadeInModal 220ms ease-out;
+}
+
+@keyframes fadeInModal {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Fade-out helpers for closing/minimizing voice assistant */
+.animate-fadeOut {
+  animation: fadeOut 220ms ease-in forwards;
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.animate-fadeOutScale {
+  animation: fadeOutScale 220ms ease-in forwards;
+}
+
+@keyframes fadeOutScale {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+
+/* Prevent background scroll when modal is open */
+.va-modal-open {
+  overflow: hidden !important;
+}
+
+/* Code block container */
+.code-block-container {
+  margin: 2rem 0;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+.code-block-label {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.75rem;
+  background: #e5e7eb;
+  color: #64748b;
+  font-family: monospace;
+  border-radius: 0.5rem 0.5rem 0 0;
+  display: inline-block;
+}
+
+.dark .code-block-label {
+  background: #27272a;
+  color: #cbd5e1;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  background: #212121;
+  color: #ececec;
+}
+
+/* Prevent scroll chaining / overscroll bounce from leaking to the page on supported browsers */
+html,
+body {
+  overscroll-behavior-y: none;
+}
+
+body {
+  font-family: 'Söhne', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Ubuntu', 'Cantarell', 'Noto Sans', sans-serif;
+  background: #212121;
+  color: #ececec;
+}
+
+.light body {
+  background: #fff;
+  color: #111;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+}
+
+.app-main-container {
+  background: #212121;
+  color: #ececec;
+  min-height: 100vh;
+}
+
+.light .app-main-container {
+  background: #fff;
+  color: #111;
+}
+
+/* Radix UI base styles */
+[data-radix-popper-content-wrapper] {
+  z-index: 50;
+}
+
+/* Remove old color schemes and add smooth transitions */
+* {
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+/* Subtle diagonal stripes shimmer for progress bars */
+.progress-bar-striped {
+  background-image: linear-gradient(45deg,
+      rgba(255, 255, 255, 0.25) 25%,
+      rgba(255, 255, 255, 0.05) 25%,
+      rgba(255, 255, 255, 0.05) 50%,
+      rgba(255, 255, 255, 0.25) 50%,
+      rgba(255, 255, 255, 0.25) 75%,
+      rgba(255, 255, 255, 0.05) 75%,
+      rgba(255, 255, 255, 0.05) 100%);
+  background-size: 1rem 1rem;
+  animation: move-stripes 1s linear infinite;
+}
+
+@keyframes move-stripes {
+  0% {
+    background-position: 0 0;
+  }
+
+  100% {
+    background-position: 1rem 0;
+  }
+}
+
+/* Flip card for flashcards */
+.flip-card {
+  perspective: 1200px;
+  position: relative;
+}
+
+.flip-card-inner {
+  position: relative;
+  width: 100%;
+  min-height: 220px;
+  transform-style: preserve-3d;
+  transition: transform 0.6s ease;
+}
+
+.flip-card.is-flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-card-back {
+  transform: rotateY(180deg);
+}
+
+/* Remove blue focus box/outline and tap highlight globally */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  outline: none !important;
+}
+
+button:focus,
+a:focus,
+input:focus,
+textarea:focus,
+select:focus,
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Firefox inner focus border */
+button::-moz-focus-inner,
+input[type="reset"]::-moz-focus-inner,
+input[type="button"]::-moz-focus-inner,
+input[type="submit"]::-moz-focus-inner,
+input[type="file"]>input[type="button"]::-moz-focus-inner {
+  border: 0;
+}
+
+/* Hide scrollbar utility */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+  /* Chrome, Safari and Opera */
+}
+
+/* Aesthetic scrollbar (opt-in via .aesthetic-scrollbar) */
+.aesthetic-scrollbar {
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  /* Firefox */
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+  /* thumb track */
+}
+
+.light .aesthetic-scrollbar {
+  scrollbar-color: rgba(17, 24, 39, 0.25) transparent;
+}
+
+.aesthetic-scrollbar::-webkit-scrollbar {
+  width: 10px;
+}
+
+.aesthetic-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.aesthetic-scrollbar::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  border: 3px solid transparent;
+  /* creates padding around thumb */
+  background-clip: padding-box;
+  background: linear-gradient(180deg,
+      rgba(255, 255, 255, 0.10),
+      rgba(255, 255, 255, 0.28));
+}
+
+.light .aesthetic-scrollbar::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg,
+      rgba(17, 24, 39, 0.10),
+      rgba(17, 24, 39, 0.28));
+}
+
+.aesthetic-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg,
+      rgba(255, 255, 255, 0.18),
+      rgba(255, 255, 255, 0.38));
+}
+
+.light .aesthetic-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg,
+      rgba(17, 24, 39, 0.18),
+      rgba(17, 24, 39, 0.38));
+}
+
+/* Spinning light border for loading state around chat input */
+.spin-border {
+  position: relative;
+  --angle: 0turn;
+}
+
+.spin-border::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  /* sit just outside border */
+  border-radius: 1rem;
+  /* close to rounded-2xl */
+  padding: 2px;
+  background: conic-gradient(from var(--angle), rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.05) 25%, rgba(255, 255, 255, 0.05) 50%, rgba(255, 255, 255, 0.45) 75%, rgba(255, 255, 255, 0.05));
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: spin-border-rotate 1.2s linear infinite;
+}
+
+.light .spin-border::after {
+  background: conic-gradient(from var(--angle), rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.05) 25%, rgba(0, 0, 0, 0.05) 50%, rgba(0, 0, 0, 0.35) 75%, rgba(0, 0, 0, 0.05));
+}
+
+@keyframes spin-border-rotate {
+  to {
+    --angle: 1turn;
+  }
+}
+
+/* Rainbow heartbeat glowing border for chat input processing */
+.rainbow-heartbeat-border {
+  position: relative;
+  --angle: 0deg;
+  border-color: transparent !important;
+}
+
+.rainbow-heartbeat-border::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 1.6rem;
+  padding: 1px;
+  background: conic-gradient(from var(--angle),
+      #ff0000, #ff8000, #ffff00, #00ff00, #00ffff, #0000ff, #8000ff, #ff00ff, #ff0000);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: spin-border-rotate 2s linear infinite, rainbow-glow 2s ease-in-out infinite;
+}
+
+@keyframes rainbow-glow {
+
+  0%,
+  100% {
+    opacity: 0.3;
+    filter: blur(2px) brightness(0.8);
+    box-shadow: 0 0 5px rgba(255, 255, 255, 0.1);
+  }
+
+  50% {
+    opacity: 1;
+    filter: blur(4px) brightness(1.5);
+    box-shadow: 0 0 25px rgba(255, 255, 255, 0.4);
+  }
+}
+
+/* @keyframes neon-spin removed - using spin-border-rotate */
+
+@keyframes neon-breathe {
+
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(0.98);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+}
+
+/* SVG running stroke styling */
+.neon-running-stroke {
+  pointer-events: none;
+  border-radius: 1rem;
+  filter: drop-shadow(0 0 16px rgba(168, 85, 247, 0.95)) drop-shadow(0 0 28px rgba(124, 58, 237, 0.85)) drop-shadow(0 0 44px rgba(168, 85, 247, 0.6));
+}
+
+/* Shimmer animation for input neon border */
+@keyframes neon-border-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Glass feature buttons */
+.glass-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 0.75rem;
+  border-radius: 0.75rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.06));
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: var(--glass-fg, #222);
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.dark .glass-btn {
+  color: var(--glass-fg, #f2f2f2);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.glass-btn:hover {
+  transform: translateY(-1px) perspective(800px) rotateX(2deg);
+}
+
+.glass-btn:active {
+  transform: translateY(1px) perspective(800px) rotateX(-2deg) scale(0.98);
+}
+
+.glass-btn .glass-btn-inner {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Neon running border when active */
+.glass-btn-active {
+  position: relative;
+}
+
+.glass-btn-active::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 0.9rem;
+  padding: 2px;
+  /* creates border mask */
+  background: conic-gradient(from var(--angle, 0deg),
+      #60a5fa, #a78bfa, #22d3ee, #60a5fa);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: neon-run 1.2s linear infinite;
+}
+
+@keyframes neon-run {
+  to {
+    --angle: 360deg;
+  }
+}
+
+/* Per-mode subtle glow overlays */
+.glass-eff {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: 0.75rem;
+}
+
+.eff-think-mode {
+  box-shadow: inset 0 0 24px rgba(250, 204, 21, 0.25);
+}
+
+.eff-web-search {
+  box-shadow: inset 0 0 24px rgba(59, 130, 246, 0.25);
+}
+
+.eff-flashcard {
+  box-shadow: inset 0 0 24px rgba(16, 185, 129, 0.25);
+}
+
+.eff-practice-exam {
+  box-shadow: inset 0 0 24px rgba(168, 85, 247, 0.25);
+}
+
+.eff-video {
+  box-shadow: inset 0 0 24px rgba(244, 63, 94, 0.25);
+}
+
+.eff-graph {
+  box-shadow: inset 0 0 24px rgba(34, 197, 94, 0.25);
+}
+
+/* Click 3D micro-animations per mode */
+.glass-click-think-mode {
+  animation: press-pop 0.6s ease;
+}
+
+.glass-click-web-search {
+  animation: press-pop 0.6s ease;
+}
+
+.glass-click-flashcard {
+  animation: press-pop 0.6s ease;
+}
+
+.glass-click-practice-exam {
+  animation: press-pop 0.6s ease;
+}
+
+.glass-click-video {
+  animation: press-pop 0.6s ease;
+}
+
+.glass-click-graph {
+  animation: press-pop 0.6s ease;
+}
+
+@keyframes press-pop {
+  0% {
+    transform: translateY(0) scale(1);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  }
+
+  40% {
+    transform: translateY(-2px) scale(1.04);
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.24);
+  }
+
+  100% {
+    transform: translateY(0) scale(1);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  }
+}
+
+/* Theme-blended variant to align with page background */
+.glass-btn-theme {
+  background: rgba(255, 255, 255, 0.7);
+  border-color: rgba(0, 0, 0, 0.1);
+  color: #111;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.dark .glass-btn-theme {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #f5f5f5;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+/* Ensure tooltip wrappers can overflow out of containers */
+.overflow-visible {
+  overflow: visible !important;
+}
+
+/* Vignette overlay utilities for hero visuals and cards */
+.vignette-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.vignette-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(120% 120% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+.vignette-card {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Reviews grid — 4 columns x 5 rows, columns auto-scroll alternating directions */
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.review-col {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: radial-gradient(120% 120% at 50% 50%, rgba(255, 255, 255, 0.04), rgba(0, 0, 0, 0));
+}
+
+.review-track {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 6px;
+}
+
+.review-card {
+  padding: 16px;
+  border-radius: 1rem;
+  background: rgba(17, 24, 39, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #e5e7eb;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.review-card:hover {
+  background: rgba(17, 24, 39, 0.92);
+  box-shadow: 0 14px 34px rgba(168, 85, 247, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  border-color: rgba(168, 85, 247, 0.35);
+}
+
+.review-avatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: radial-gradient(closest-side, rgba(168, 85, 247, 0.85), rgba(99, 102, 241, 0.85));
+  color: white;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 10px;
+  box-shadow: 0 0 10px rgba(168, 85, 247, 0.35);
+}
+
+.review-col.up .review-track {
+  animation: reviews-up 28s linear infinite;
+}
+
+.review-col.down .review-track {
+  animation: reviews-down 28s linear infinite;
+}
+
+.review-col:hover .review-track {
+  animation-play-state: paused;
+}
+
+.review-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.strong-vignette .review-vignette::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(100% 100% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.6) 100%);
+}
+
+@keyframes reviews-up {
+  0% {
+    transform: translateY(0);
+  }
+
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes reviews-down {
+  0% {
+    transform: translateY(-50%);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* Hide Unicorn Studio watermark badge when embedding as background */
+[class*="unicorn" i][class*="badge" i],
+.us-badge,
+.unicorn-badge,
+.made-with-unicorn,
+[data-unicorn-badge] {
+  display: none !important;
+}

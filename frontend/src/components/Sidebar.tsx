@@ -1,0 +1,1 @@
+import React from 'react'*; 'react-dom'; 'react-router-dom'; 'lucide-react'*; '../store/chat-store'; '../utils/cn'; './ConversationItem'; './KuroLogo'; '@supabase/auth-helpers-react'*; 'motion', 'AnimatePresence' from 'framer-motion'*; 'useUIStore' from '../store/ui-store'*

@@ -1,0 +1,95 @@
+Manim video generator(MVP): 
+
+A video generator which generates educational/ informational / non ai slop khan academy level videos. The animations are never just basic shapes, they are extremely intelligent 3b1b level animations from components and also made by the llm since it has massive context(keep this the same). 
+
+Scene structure:
+
+Each scene is not restricted to these categories by this is generally how they are arranged: Any kind of text or points or anything properly arranged on one side either left or right and the diagram on the other. The text has proper latex rendering and if that doesnt work(which should be verified it should use the safe text rendering) it should not render on the video stuff like /rightarrow, /n, /square root, etc it shud always verify its proper usage if it doesnt work try another form of latex all until it falls back but it shud never display broken latex, and latex should only be used for equations mostly and should not be used for text at all. You can use any color of text except the one as the bg color. 
+
+Text structure: 
+
+Text should be related to the scene and should not display all at once. The tts script voiceover should be in sync with the scene meaning whatever is displaying on the scene should be related to the scene, even sentences it’s explaining. Text should not be outside the scene boundary, and if text is too large for the screen what you can do is divide into portions, as tts explains the 1st portion and its done fade out the first portion and display the second one and so on. If the entire scene itself is full of components what you can do is. Push up all of the content up whatever components are there they should all be pushed up even the title kind of like scrolling something like these
+
+Latex:
+
+Latex should be enabled for all languages in my application, not errors causing it to display with backslashes etc. Latex should only be used for text unless its a language other than english, but if those languages dont require latex u can skip.
+Those other languages requiring latex should be error free and robust but not restrictive. If they have errors automatically use normal text for that language.
+
+
+
+
+
+Diagram structure:
+
+Components in vendors folder: manim-kodisc, manim astronomy and animations-main.
+All these components can be used by the ai like kind of like an api its calling to use these in the video it should be able to manipulate them however it wants to but make sure it actually uses these components wherever necessary the ai should be aware these components exist. The components in the manim-kodisc folder should not be replaced by the kodisc-components independent folder outside of vendors only components which are not there in the vendors components can be used from the kodisc components folder. 
+
+Vendors folder:
+
+manim-kodisc-master/src/manim_kodisc  contains various useful mathematical animations so make sure they can be used by the llm./Users/mac/project6/archive/vendors/manim-Astronomy-main/manim_Astronomy contains really useful animations for astronomy in examples.py, stellar_objects.py make sure they can be used for topics related to these fields./Users/mac/project6/archive/vendors/animations-main contains a comprehensive version of many different visualizations, including planets with texture mapped out(make sure these are implemented as well with low rendering cost meaning they should render quickly) 
+
+
+Components created by the llm: any graph should never be broken, for example when explaining riemann sum the rectangles were outside the curve which is broken or explain quantum wave functions but the wave isnt in the graph stuff like that. Graphs should be extremely accurate with precision. And should be related to whatever the scene is explaining. They should be structured properly too not somewhere random in the screen if text is one one side graph is properly structure on the other side no going out of scene boundary and this is important: SHOULD NEVER OVERLAP WITH TEXT, but it can have some text on top or something for labelling.
+Llm should be able to create components similar to components in the vendor folder, they should never be basic shapes or broken diagrams they should have precision and should be more dynamic in nature. 
+
+
+
+
+
+Text + Diagram structure:
+Text and diagram should never overlap 
+Text can be in bullet points sentences or there can be also a scene where there is text then right underneath is a components/diagram/ picture then more text but they should not overlap 
+There can be text on top corner of the video then diagram on other top corner then text underneath that entire structure
+There can be a diagram fully on the top covering the scene with width as well and right underneath that can be text extending fully as well
+3D SCENES:
+3d surfaces should never have missing argument errors and be displayed as ‘3D Surface’ instead of the actual surface.
+They should render quickly meaning use low but good quality graphics and even the rendering for the 3d surface. 
+3d diagrams+ text can be used in the exact format as 2d diagrammatic rules as well for layout with text.
+There can be transition scenes where the scene transitions from a 2d scene to a 3d scene how this works is suppose a 2d plane first explains in 2d and then it switches to a 3d scene, first the 2d scene displays in the proper perspective in the same angle as normal scenes and then it transitions to a 3d scene where it properly showcases the 3d diagram.
+3D diagrammatic view: 
+To showcase 3d diagrams there should be various camera angles. First it should show the normal angle then zoom in and rotate the camera around the entire diagram or it can either go on top of the diagram or below for better view depending on the diagram. 
+It can have cinematic shots moving quickly around the 3d diagram
+It can also hover around slowly in a parabolic trajectory across the diagram 
+If there is an illustration where a part of the 3d diagram moves it should follow that part within the 3d diagram to showcase its movement.
+Topic pragmatic categorization:
+Depending on topics it should intelligently be able to categorize how and what to use
+Topics like history, sociology, science, psychology, etc.. all non math topics should properly be handled using the following but not limited to rules:
+Use images and animated gifs using the web_image service and web video service accordingly, and use them in the same layout as 2d diagram+ text format. 
+If mathematical visualizations are needed use them accordingly in the formats defined before, can use components like pi charts tables(which have adequate size with text not overflowing out and no latex issues), graphs etc. 
+And for diagrams, now suppose if you're explaining sexual reproduction and you need. I don't want the LLM to literally mathematically draw the sperm and the egg, okay? It can use tiny images from the web, transparent ideally, and then move around those to showcase, to basically properly show the visualization and stuff. The same can be applied for chemistry, physics, any kind of subject, but mainly it should be used for these topics. No, it doesn't mean it's fully restricted to this. It can obviously do anything it likes, like the LLM, but I find this ideal. Diagrams requiring more advanced movements can be created by the LLM as well. This was just an example not just for that sexual repro scene it can be for any topic.
+
+TTS VOICEOVER MUXING
+
+TTS scripts designated for that scene should only be audible in that scene. Each TTS is cleverly timed such that whatever it explains at that time should align properly with the manim animation being displayed or text. Each scene has TTS script voiceover obviously. 
+Scenes should not be slowed or sped up to match tts script infact nothing should ever be done to the scenes(this can cause errors like stretching scenes to over 20 minutes but TTS isn't even there and get all mixed up).
+The pipeline is simple, if a TTS audio of a scene is longer than the animation length then that scene plays until the TTS audio is over or if animation length is longer than audio then vice versa.
+Make sure each scene has its own TTS audio and isnt synced with another scenes audio
+Scene ending:
+Scenes should not end by fading away because TTS audio could be still playing meaning this would be playing over a scene which is blank which is unfavorable. 
+Make sure scenes do not go blank at the end.
+
+Potential errors:
+
+Most common errors are missing argument errors, make sure that error never occurs anywhere and even a certain argument undefined error.
+No need for scene retries as that will never change anything with the scene
+No need to use an error scene meaning if a scene had an error rendering no need to include it in the main video.
+Make sure Autoscenes never occur meaning if a scene has errors let them display no need to fallback to autoscenes as this does not help at all. My main goal is to minimize errors fully.
+If errors occur in a scene it is visible in the videoloading animation saying error occurred.
+
+
+
+Conclusion:
+
+With all the rules defined from above the video produced should be an elegant khan academy kind of video with 3b1b level animations as users are paying a lot for each video it should accordingly deliver high quality manim videos.
+
+
+
+
+
+
+      
+
+
+
+
+

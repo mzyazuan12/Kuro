@@ -1,0 +1,9 @@
+# Render Blueprint - deploy from GitHub
+# 1. Push, connect repo at render.com -> New -> Blueprint
+# 2. Set env: SUPABASE_URL, SUPABASE_ANON_KEY, VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY
+services:
+  - type: web
+    name: tutor0
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: free

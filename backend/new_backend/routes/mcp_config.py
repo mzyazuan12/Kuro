@@ -1,0 +1,2 @@
+"""MCP config removed."""
+

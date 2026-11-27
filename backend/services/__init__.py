@@ -1,0 +1,1 @@
+"""Refactored services package for the video generation system."""

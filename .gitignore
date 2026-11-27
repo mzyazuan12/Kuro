@@ -1,0 +1,17 @@
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+dist/
+.env
+.env.*
+!.env.example
+node_modules/
+user_storage/
+user_output/
+output/
+cache/
+*.log
